@@ -25,12 +25,12 @@ void backwards() {
     right_motor.backwards();
     }
 void rotate_clockwise() {
-    left_motor.rotate_clockwise();
-    right_motor.rotate_clockwise();
+    left_motor.forward();
+    right_motor.backwards();
     }
 void rotate_counter_clockwise() {
-    left_motor.rotate_counter_clockwise();
-    right_motor.rotate_counter_clockwise();
+    left_motor.backwards();
+    right_motor.forward();
     }
 void brake() {
     left_motor.brake();
