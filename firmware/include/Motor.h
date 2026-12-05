@@ -17,7 +17,7 @@ void begin() {
     pinMode(pin2, OUTPUT);
     stop();
     }
-void foward() {
+void forward() {
     digitalWrite(pin1, HIGH);
     digitalWrite(pin2, LOW);
     }
