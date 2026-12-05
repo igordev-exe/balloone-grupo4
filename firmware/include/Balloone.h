@@ -1,5 +1,5 @@
-#ifndef ROBO_H
-#define ROBO_H
+#ifndef BALLONE_H
+#define BALLONE_H
 
 #include "Motor.h"
 
