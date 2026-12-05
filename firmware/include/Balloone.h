@@ -15,3 +15,29 @@ public:
 void begin() {
     left_motor.begin();
     right_motor.begin();
+    }
+void forward() {
+    left_motor.forward();
+    right_motor.forward();
+    }
+void backwards() {
+    left_motor.backwards();
+    right_motor.backwards();
+    }
+void rotate_clockwise() {
+    left_motor.rotate_clockwise();
+    right_motor.rotate_clockwise();
+    }
+void rotate_counter_clockwise() {
+    left_motor.rotate_counter_clockwise();
+    right_motor.rotate_counter_clockwise();
+    }
+void brake() {
+    left_motor.brake();
+    right_motor.brake();
+    }
+void stop() {
+    left_motor.stop();
+    right_motor.stop();
+    }
+};
