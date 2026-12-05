@@ -17,22 +17,18 @@ void begin() {
     pinMode(pin2, OUTPUT);
     stop();
     }
-
 void rotate_clockwise() {
     digitalWrite(pin1, HIGH);
     digitalWrite(pin2, LOW);
     }
-
 void rotate_counter_clockwise() {
     digitalWrite(pin1, LOW);
     digitalWrite(pin2, HIGH);
     }
-
 void brake() {
     digitalWrite(pin1, HIGH);
     digitalWrite(pin2, HIGH);
     }
-
 void stop() {
     digitalWrite(pin1, LOW);
     digitalWrite(pin2, LOW);
