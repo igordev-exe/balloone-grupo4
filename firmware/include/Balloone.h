@@ -1,52 +1,58 @@
-#ifndef BALLONE_H
-#define BALLONE_H
+#ifndef BALLOONE_H
+#define BALLOONE_H
 
 #include "Motor.h"
+#include "Led.h"
 
-class Ballone
-{
+class Balloone {
 private:
 	Motor left_motor, right_motor;
+	Led led;
 
 public:
-	Ballone(int pin1, int pin2, int pin3, int pin4)
-		: left_motor(pin1, pin2),
-		  right_motor(pin3, pin4) {}
-
-	void begin()
-	{
-		left_motor.begin();
-		right_motor.begin();
+	Balloone(int pin1, int pin2, int pin3, int pin4, int pin5)
+		: left_motor(pin1, pin2), right_motor(pin3, pin4), led(pin5) {}
+	void forward() {
+		Serial.print("Left Motor: ");
+		left_motor.counter_clockwise();
+		Serial.print("Right Motor: ");
+		right_motor.clockwise();
 	}
-	void forward()
-	{
-		left_motor.forward();
-		right_motor.forward();
+	void backward() {
+		Serial.print("Left Motor: ");
+		left_motor.clockwise();
+		Serial.print("Right Motor: ");
+		right_motor.counter_clockwise();
 	}
-	void backwards()
-	{
-		left_motor.backwards();
-		right_motor.backwards();
+	void rotate_clockwise() {
+		Serial.print("Left Motor: ");
+		left_motor.counter_clockwise();
+		Serial.print("Right Motor: ");
+		right_motor.counter_clockwise();
 	}
-	void rotate_clockwise()
-	{
-		left_motor.forward();
-		right_motor.backwards();
+	void rotate_counter_clockwise() {
+		Serial.print("Left Motor: ");
+		left_motor.clockwise();
+		Serial.print("Right Motor: ");
+		right_motor.clockwise();
 	}
-	void rotate_counter_clockwise()
-	{
-		left_motor.backwards();
-		right_motor.forward();
-	}
-	void brake()
-	{
+	void brake() {
+		Serial.print("Left Motor: ");
 		left_motor.brake();
+		Serial.print("Right Motor: ");
 		right_motor.brake();
 	}
-	void stop()
-	{
+	void stop() {
+		Serial.print("Left Motor: ");
 		left_motor.stop();
+		Serial.print("Right Motor: ");
 		right_motor.stop();
+	}
+	void led_on() {
+		led.on();
+	}
+	void led_blink() {
+		led.blink();
 	}
 };
 
