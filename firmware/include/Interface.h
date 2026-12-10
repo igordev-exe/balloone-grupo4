@@ -175,8 +175,6 @@ String interface = R"interface(
         document.getElementById(cmd).classList.add("ativo");
         enviar(cmd, true);
         repetir = setInterval(() => enviar(atual), 150);
-      } else {
-        enviar("S", true);
       }
     }
 
