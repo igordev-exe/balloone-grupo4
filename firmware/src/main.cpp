@@ -1,32 +1,28 @@
-// Balloone — Grupo 4 · Processo Trainee Titans 2026/2
-// O main só chama os módulos na ordem certa. Cada módulo tem um dono:
-//   motores (C) · camera e leds (B) · rede (A). Contrato: docs e guia do Software.
-
 #include <Arduino.h>
+#include "Balloone.h"
+#include "Rede_Control.h"
+#include "Rede_Camera.h"
 
-#include "camera.h"
-#include "config.h"
-#include "leds.h"
-#include "motores.h"
-#include "rede.h"
+Balloone balloone(12,13,32,33,15);
 
-void setup() {
-  motores_iniciar();  // SEMPRE a primeira linha: robô parado antes de tudo
-  Serial.begin(115200);
-  delay(200);
-  Serial.println();
-  Serial.println("Balloone · Grupo 4 — firmware rodando");
-  Serial.printf("PSRAM encontrada: %s\n", psramFound() ? "sim" : "nao");
+void setup(){
+	Serial.begin(115200);
 
-  leds_iniciar();
-  if (!camera_iniciar()) Serial.println("camera falhou (ou nao existe nesta placa)");
-  rede_iniciar();  // o Wi-Fi tem que existir antes dos servidores
-  camera_servidor_iniciar();
+	WiFi.mode(WIFI_AP);
+	WiFi.softAP("Balloone - Grupo 4", "Balloone123");
+
+  Server_Control_Init(balloone);
+	Server_Camera_Init();
 }
 
-void loop() {
-  rede_tick();
-  motores_tick();
-  leds_tick();
-  delay(1);
+void loop(){
+	if(not WiFi.softAPgetStationNum()){
+		balloone.brake();
+		balloone.led_blink();
+	}
+	else{
+		balloone.led_on();
+		control_server.handleClient();
+	}
 }
+
