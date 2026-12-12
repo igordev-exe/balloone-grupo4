@@ -1,0 +1,45 @@
+TESTE DA CAMERA - ESP32 WROVER (Freenove) / ESP32-CAM AI-Thinker
+================================================================
+
+O teste liga a camera sozinho, tentando as duas pinagens (WROVER e AI-Thinker).
+No Monitor Serial (115200) ele mostra:
+  - se a PSRAM foi encontrada
+  - qual pinagem funcionou (ou o erro de cada uma)
+  - o tamanho das fotos e o FPS
+  - se a placa reiniciou por falta de energia (brownout)
+
+Depois ele cria a rede Wi-Fi  TESTE-CAMERA  (senha 12345678).
+Conecte nela e abra  http://192.168.4.1  para ver o video ao vivo.
+
+
+ESCOLHA UM JEITO DE GRAVAR:
+
+1) PlatformIO (VS Code)
+   Abra ESTA pasta no VS Code (a que tem o platformio.ini) e rode:
+       pio run -t upload -t monitor
+
+2) Arduino IDE
+   Abra teste_camera/teste_camera.ino
+   Placa: "ESP32 Wrover Module"
+   Ferramentas > Partition Scheme: "Huge APP"
+   Ferramentas > PSRAM: "Enabled" (se aparecer a opcao)
+   Gravar e abrir o Monitor Serial em 115200.
+
+
+O QUE O RESULTADO QUER DIZER
+
+"PSRAM: NAO encontrada"
+    No PlatformIO falta no platformio.ini:
+        build_flags = -DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue
+    A placa esp-wrover-kit do PlatformIO NAO liga a PSRAM sozinha.
+    Sem PSRAM a camera do projeto (VGA, 2 buffers) nao entrega imagem.
+
+"camera NAO encontrada" nas duas pinagens
+    Nao e pinagem: e o cabo flat (solto, invertido ou com a trava aberta)
+    ou o modulo da camera.
+
+"CAMERA OK com a pinagem: ..."
+    A placa e a camera estao boas. Use essa pinagem no firmware do projeto.
+
+"BROWNOUT"
+    Faltou energia: troque o cabo USB ou ligue direto no PC, sem hub.

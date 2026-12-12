@@ -1,0 +1,744 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
+\usepackage{mathptmx}
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\graphicspath{{figuras/}}
+\makeatletter
+\renewcommand*\l@subsection[2]{\@dottedtocline{2}{1.5em}{2.3em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+
+% ---------- Formatacao ABNT ----------
+\setlength{\parindent}{1.25cm}
+\onehalfspacing
+\setlength{\emergencystretch}{3em}
+
+\titleformat{\section}{\normalfont\bfseries\uppercase}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.2\baselineskip}{0.6\baselineskip}
+
+\captionsetup[table]{labelsep=endash,labelfont=normalsize,font=normalsize,
+  justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{labelsep=endash,labelfont=normalsize,font=normalsize,
+  justification=centering,skip=4pt}
+\captionsetup[lstlisting]{labelsep=endash,labelfont=normalsize,font=normalsize,
+  justification=raggedright,singlelinecheck=false,skip=4pt}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\lstlistingname}{Código}
+
+\newcommand{\fonte}[1]{\vspace{-4pt}\begin{flushleft}\footnotesize Fonte: #1\end{flushleft}}
+
+% ---------- Codigo ----------
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},
+  frame=single,
+  framesep=4pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {ê}{{\^e}}1 {â}{{\^a}}1
+}
+
+% ---------- Cabecalho institucional ----------
+\setlength{\headheight}{42pt}
+\setlength{\headsep}{18pt}
+
+\fancypagestyle{unbfga}{%
+  \fancyhf{}%
+  \fancyhead[L]{\includegraphics[width=0.80\textwidth]{logo-unb-fga.jpg}}%
+  \fancyhead[R]{\normalsize\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+
+\begin{document}
+
+% ======================= CAPA =======================
+\begin{titlepage}
+\begin{center}
+\singlespacing
+\includegraphics[width=0.92\textwidth]{logo-unb-fga.jpg}
+
+\vspace{1cm}
+
+{\normalsize UNIVERSIDADE DE BRASÍLIA\\
+FACULDADE DE CIÊNCIAS E TECNOLOGIAS EM ENGENHARIA -- CAMPUS GAMA\\
+EQUIPE DE ROBÓTICA TITANS -- PROCESSO TRAINEE 2026/2\par}
+
+\vspace{1.2cm}
+
+\includegraphics[width=3.2cm]{logo-titans.png}
+
+\vspace{1.2cm}
+
+{\normalsize
+ANDRÉ LUÍS LIVIO ALVARO DOS SANTOS\\
+HEITOR MENDES FERNANDES\\
+IGOR ALVES RODRIGUES\\
+ITALO ARAÚJO SILVA\\
+LUCAS EMANUEL DE SOUSA ARAÚJO\par}
+
+\vspace{2cm}
+
+{\large\bfseries BALLOONE -- GRUPO 4:\\
+RELATÓRIO FINAL DO PROJETO DE UM ROBÔ\\
+TELEOPERADO PARA ESTOURO DE BALÕES\par}
+
+\vfill
+
+{\normalsize BRASÍLIA\\ 2026\par}
+\end{center}
+\end{titlepage}
+
+% ======================= FOLHA DE ROSTO =======================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+\singlespacing
+
+{\normalsize
+ANDRÉ LUÍS LIVIO ALVARO DOS SANTOS\\
+HEITOR MENDES FERNANDES\\
+IGOR ALVES RODRIGUES\\
+ITALO ARAÚJO SILVA\\
+LUCAS EMANUEL DE SOUSA ARAÚJO\par}
+
+\vspace{4.5cm}
+
+{\large\bfseries BALLOONE -- GRUPO 4:\\
+RELATÓRIO FINAL DO PROJETO DE UM ROBÔ\\
+TELEOPERADO PARA ESTOURO DE BALÕES\par}
+
+\vspace{3cm}
+
+\begin{flushright}
+\begin{minipage}{0.55\textwidth}
+\justifying\normalsize
+Relatório final apresentado à Equipe de Robótica Titans, da Faculdade de Ciências e Tecnologias em Engenharia da Universidade de Brasília, como requisito do Processo Trainee 2026/2.
+
+\vspace{0.6cm}
+{\raggedright Orientador: Prof. Dr. Daniel Mauricio Muñoz Arboleda\par}
+\end{minipage}
+\end{flushright}
+
+\vfill
+
+{\normalsize BRASÍLIA\\ 2026\par}
+\end{center}
+
+% ======================= SUMARIO =======================
+\newpage
+\thispagestyle{empty}
+\begin{center}\textbf{SUMÁRIO}\end{center}
+\vspace{0.8cm}
+\begin{singlespace}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+\end{singlespace}
+
+\newpage
+\setcounter{page}{3}
+\pagestyle{unbfga}
+
+% ======================= 1 INTRODUCAO =======================
+\section[INTRODUÇÃO]{Introdução}
+
+O Balloone é o projeto proposto pela Equipe de Robótica Titans no Processo Trainee 2026/2. Cada grupo de trainees deve desenvolver um robô controlado remotamente, capaz de percorrer uma área delimitada da Praça Solar da UnB Gama -- FCTE, localizar balões distribuídos pelo ambiente e estourá-los com um mecanismo frontal projetado pelo próprio grupo (TITANS, 2026). A prova é disputada por todas as equipes ao mesmo tempo, no mesmo espaço: além dos balões da arena (azuis, de 1 ponto, e vermelhos, de 2 pontos), cada robô carrega um balão vermelho que pode ser estourado pelos adversários, o que vale 4 pontos.
+
+Parte dos balões fica fora da linha de visão dos operadores. Por isso o robô deve levar uma ESP32-CAM que transmita a sua visão frontal, e o grupo deve desenvolver uma interface na qual o operador acompanhe o vídeo e envie os comandos. O edital também fixa as dimensões do robô (estrutura de no máximo 23~cm de comprimento e 20~cm de largura, mecanismo frontal de até 25~cm e suporte do balão em altura definida), exige a montagem do circuito em placa perfurada ou de fenolite, sem protoboard, e recomenda motores DC com ponte H L298N ou MX1616 (TITANS, 2026).
+
+Este relatório descreve o robô desenvolvido pelo Grupo 4: a arquitetura do sistema, a divisão do trabalho, as decisões técnicas e as alternativas descartadas, o projeto mecânico e eletrônico, o software embarcado e a interface, os testes realizados, as dificuldades enfrentadas e as melhorias possíveis. A competição final, prevista inicialmente para 5 de dezembro de 2026, foi adiada para 12 de dezembro de 2026, e a entrega deste relatório para 11 de dezembro.
+
+\subsection{Objetivos}
+
+O objetivo geral foi construir um Balloone funcional, teleoperado por Wi-Fi e com transmissão de vídeo em primeira pessoa, que atendesse às regras e dimensões do edital. Os objetivos específicos foram:
+
+\begin{itemize}[leftmargin=2cm, itemsep=2pt]
+  \item modelar em CAD um chassi dentro das dimensões máximas, com suporte para o balão, para a câmera e para os motores;
+  \item projetar o circuito de acionamento dos motores e de alimentação da placa;
+  \item escrever o firmware da ESP32 que controla os motores, transmite o vídeo e recebe os comandos;
+  \item desenvolver uma interface simples, que funcione no celular ou no notebook do operador sem instalação;
+  \item medir o desempenho do vídeo e corrigir os travamentos encontrados nos testes.
+\end{itemize}
+
+% ======================= 2 ARQUITETURA =======================
+\section[ARQUITETURA DO SISTEMA]{Arquitetura do sistema}
+
+O sistema tem três partes: o dispositivo do operador, que só precisa de um navegador; a placa ESP32 com câmera OV2640, que concentra todo o processamento embarcado; e o hardware de potência, formado pela ponte H e pelos dois motores DC. A Figura~\ref{fig:arquitetura} resume a ligação entre elas.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  caixa/.style={draw, rounded corners=2pt, align=center, minimum height=1cm, inner sep=4pt},
+  grupo/.style={draw, dashed, rounded corners=4pt, inner sep=8pt},
+  seta/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[caixa, text width=2.8cm] (ui) {Navegador do operador\\ \footnotesize página de controle};
+  \node[caixa, text width=2.6cm, right=3.4cm of ui, yshift=1.1cm] (s80) {Servidor HTTP\\ porta 80};
+  \node[caixa, text width=2.6cm, right=3.4cm of ui, yshift=-1.1cm] (s81) {Servidor de vídeo\\ porta 81};
+  \node[caixa, text width=2.2cm, right=0.9cm of s80] (bal) {Classe\\ \texttt{Balloone}};
+  \node[caixa, text width=2.2cm, right=0.9cm of s81] (cam) {Câmera\\ OV2640};
+  \node[grupo, fit=(s80)(s81)(bal)(cam), label={[font=\footnotesize]above:ESP32 (Wi-Fi em modo ponto de acesso)}] (esp) {};
+  \node[caixa, text width=2.2cm, below=1.2cm of esp.south -| cam] (ph) {Ponte H\\ MX1616};
+  \node[caixa, text width=2.6cm, below=0.8cm of ph] (mot) {2 motores DC\\ com redução};
+  \node[caixa, text width=2.0cm] at (ph -| s81) (led) {LED de\\ conexão};
+
+  \draw[seta] (ui.north) |- node[pos=0.72, above, font=\footnotesize]{comandos: GET /F /B /L /R} (s80.west);
+  \draw[seta] (s81.west) -| node[pos=0.28, below, font=\footnotesize]{vídeo: MJPEG /stream} (ui.south);
+  \draw[seta] (s80) -- (bal);
+  \draw[seta] (cam) -- (s81);
+  \draw[seta] (bal.east) -- ++(0.55,0) |- (ph.east);
+  \draw[seta] (ph) -- (mot);
+  \draw[seta] (esp.south -| led) -- (led.north);
+\end{tikzpicture}
+\caption{Arquitetura do Balloone do Grupo 4}
+\label{fig:arquitetura}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+A ESP32 cria a própria rede Wi-Fi, em modo ponto de acesso, e o operador conecta o celular ou o notebook diretamente nela. Não há roteador nem internet envolvidos, o que elimina um ponto de falha no dia da prova. Dentro da placa rodam dois servidores HTTP independentes:
+
+\begin{itemize}[leftmargin=2cm, itemsep=2pt]
+  \item \textbf{porta 80 (controle)}: entrega a página da interface no endereço raiz e recebe os comandos de movimento, cada um em um endereço próprio (\texttt{/F}, \texttt{/B}, \texttt{/L}, \texttt{/R}), além de \texttt{/restart}, que reinicia a placa;
+  \item \textbf{porta 81 (vídeo)}: transmite as imagens da câmera em MJPEG no endereço \texttt{/stream}, atendido por uma tarefa própria do FreeRTOS.
+\end{itemize}
+
+Separar o vídeo do controle foi uma escolha deliberada: o envio contínuo de quadros ocupa a tarefa da câmera durante toda a transmissão e, se rodasse no mesmo laço dos comandos, os comandos ficariam esperando o vídeo. Com tarefas separadas, um engasgo no vídeo não impede que os comandos cheguem aos motores.
+
+% ======================= 3 RESPONSABILIDADES =======================
+\section[DIVISÃO DE RESPONSABILIDADES]{Divisão de responsabilidades}
+
+O Grupo 4 começou o processo com dez integrantes. Ao longo do desenvolvimento, vários deles deixaram o processo sem chegar a contribuir com o projeto, e o trabalho técnico foi redistribuído entre os que permaneceram, conforme a Tabela~\ref{tab:responsabilidades}. A autoria do código foi conferida no histórico do repositório Git do grupo.
+
+\begin{table}[H]
+\caption{Divisão de responsabilidades entre os integrantes}
+\label{tab:responsabilidades}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Integrante} & \textbf{Responsabilidades} \\
+\midrule
+André Luís Livio Alvaro dos Santos & Firmware: reestruturação completa do código, servidores de controle e de vídeo, inicialização da câmera, LED de conexão e lógica de segurança do laço principal. \\
+Heitor Mendes Fernandes & Eletrônica: esquemático elétrico, circuito de alimentação, ligação da ponte H aos motores e à placa, montagem da placa e correção das conexões no teste de integração. \\
+Igor Alves Rodrigues & Software: esboços iniciais do firmware, interface do operador (página embarcada no firmware), testes de FPS e latência do vídeo e diagnóstico da câmera. Organização: criação e organização do repositório no GitHub e do servidor do grupo no Discord, planilha de gastos, documentação e redação do relatório. \\
+Italo Araújo Silva & Mecânica: modelagem do chassi e dos suportes no Autodesk Fusion. \\
+Lucas Emanuel de Sousa Araújo & Firmware: primeira versão das classes \texttt{Motor} e \texttt{Balloone} (sentidos de rotação e freio) e apoio na montagem do robô. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\fonte{Elaborada pelos autores.}
+
+\subsection{Organização do trabalho}
+
+O trabalho foi organizado em três ferramentas. O repositório no GitHub concentrou o código e a documentação, com uma pasta para cada área (firmware, interface, eletrônica, CAD, testes e documentos) e um ramo próprio para o firmware final. O servidor no Discord foi o canal de comunicação do dia a dia do grupo. Os gastos com componentes e materiais foram registrados em uma planilha.
+
+% ======================= 4 DECISOES =======================
+\section[DECISÕES TÉCNICAS, ALTERNATIVAS E JUSTIFICATIVAS]{Decisões técnicas, alternativas e justificativas}
+
+A Tabela~\ref{tab:decisoes} reúne as principais decisões técnicas do projeto e, para cada uma, a alternativa considerada e o motivo da escolha.
+
+\begin{table}[H]
+\caption{Principais decisões técnicas do projeto}
+\label{tab:decisoes}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tema} & \textbf{Escolha} & \textbf{Alternativa} & \textbf{Justificativa} \\
+\midrule
+Interface & Página HTML única, embutida no firmware e servida pela própria ESP32 & Aplicação em React e TypeScript, com visual elaborado, simulador e telemetria, rodando no notebook & A primeira versão exigia instalar Node.js e dependências e só rodava no notebook. A página embarcada funciona em qualquer navegador conectado ao robô, é leve e foi mais fácil de depurar. \\
+Comandos & Requisições HTTP GET, uma por comando (\texttt{/F}, \texttt{/B}, \texttt{/L}, \texttt{/R}) & WebSocket com mensagens JSON, ping e status & O HTTP já vem pronto na biblioteca \texttt{WebServer} do núcleo Arduino para ESP32 e foi suficiente para o controle por botões. O WebSocket exigiria mais código no firmware em pouco tempo. \\
+Rede & ESP32 como ponto de acesso, com rede própria do grupo & Conectar robô e operador a um roteador & Não depende de equipamento externo na Praça Solar e reduz os pontos de falha. \\
+Vídeo & Servidor separado na porta 81, em tarefa própria do FreeRTOS & Vídeo e comandos no mesmo servidor & O laço de envio de quadros não bloqueia os comandos. \\
+Câmera & QVGA (320$\times$240), qualidade JPEG 12, dois buffers na PSRAM, modo \texttt{GRAB\_LATEST} & Resoluções maiores (VGA, SVGA) & Quadros menores ocupam menos o Wi-Fi, que será dividido com outras equipes, e o modo \texttt{GRAB\_LATEST} sempre entrega o quadro mais novo, em vez de acumular atraso. \\
+Motores & Acionamento liga-desliga, com giro no próprio eixo para virar & PWM com controle de velocidade e curva suave & Mais simples de implementar e testar no prazo. O giro no eixo facilita mirar o mecanismo frontal no balão. \\
+Segurança & Freio dos dois motores quando nenhum dispositivo está conectado à rede do robô & Parada por tempo sem comandos (\textit{failsafe} temporizado) & Garante que o robô pare se o operador perder a conexão, com implementação simples. \\
+Organização do código & Classes \texttt{Motor}, \texttt{Led} e \texttt{Balloone} em arquivos de cabeçalho & Funções soltas por módulo & A classe \texttt{Balloone} esconde os pinos e expõe ações do robô (frente, ré, girar, frear), o que deixa os servidores simples. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\fonte{Elaborada pelos autores.}
+
+A decisão de maior impacto foi a simplificação da interface. A primeira proposta tinha um visual inspirado em painéis futuristas, mira sobreposta ao vídeo, simulador, robô falso para testes, gráficos de telemetria e exportação de dados. Era uma ferramenta completa, mas complexa demais para o prazo e para o tamanho real da equipe, e dependia de um protocolo (WebSocket) que o firmware ainda não tinha. O grupo optou por uma página única, com o vídeo e quatro botões de direção, que a própria ESP32 entrega ao navegador. A versão anterior continua no repositório como referência para trabalhos futuros.
+
+% ======================= 5 MECANICA =======================
+\section[PROJETO MECÂNICO]{Projeto mecânico}
+
+O chassi foi modelado no Autodesk Fusion por Italo Araújo Silva. Ele é formado por duas placas sobrepostas, uma base e um topo, ligadas por espaçadores cilíndricos, com os motores fixados entre elas. Para posicionar os furos e encaixes, o grupo usou o modelo 3D do motorredutor TT (Figura~\ref{fig:motor}), o mesmo tipo de motor recomendado no edital.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{cad-base-fusion.png}
+\caption{Modelo do chassi no Autodesk Fusion, com a base, o topo e os espaçadores}
+\label{fig:cad-base}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{cad-chassi-comprimento.png}
+\caption{Vista lateral do chassi: comprimento total de 200,2~mm}
+\label{fig:cad-comprimento}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+As peças foram fabricadas por impressão 3D. As medições feitas no modelo confirmam que o robô atende às dimensões exigidas pelo edital, conforme a Tabela~\ref{tab:dimensoes}. A Figura~\ref{fig:cad-topo} mostra a placa superior vista de cima, com a distância de 152,4~mm entre o pilar cilíndrico e o bloco da extremidade oposta, e a Figura~\ref{fig:cad-vao} mostra o vão de 29~mm entre a base e o topo, onde ficam os motores e a eletrônica.
+
+\begin{table}[H]
+\caption{Dimensões do Balloone e limites do edital}
+\label{tab:dimensoes}
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Medida} & \textbf{Projeto} & \textbf{Edital} \\
+\midrule
+Comprimento do chassi & 200,2~mm & até 230~mm \\
+Largura total, com as rodas & 200~mm & até 200~mm \\
+Altura da extremidade superior do suporte do balão & 100~mm & 100~mm \\
+Vão entre a base e o topo & 29~mm & -- \\
+Comprimento da placa base & 85~mm & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\fonte{Elaborada pelos autores a partir do modelo no Autodesk Fusion.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{cad-chassi-medida-pilar-motor.png}
+\caption{Vista superior do chassi, com a distância entre o pilar e o bloco oposto}
+\label{fig:cad-topo}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{cad-vao-placas.jpg}
+\caption{Vista lateral do chassi: vão de 29~mm entre a base e o topo}
+\label{fig:cad-vao}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{cad-motor-tt.png}
+\caption{Modelo 3D do motorredutor TT usado como referência no projeto}
+\label{fig:motor}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+% ======================= 6 ELETRONICA =======================
+\section[PROJETO ELETRÔNICO]{Projeto eletrônico}
+
+O circuito foi projetado por Heitor Mendes Fernandes, que desenhou o esquemático à mão (Figura~\ref{fig:esquematico}). A Figura~\ref{fig:ligacoes} apresenta o mesmo circuito redesenhado em formato digital. Ele liga a placa ESP32 com câmera aos dois motores DC por meio de uma mini ponte H dupla MX1616, uma das duas opções indicadas no edital. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth,clip,viewport=0 90 600 848]{esquematico-manuscrito.pdf}
+\caption{Esquemático elétrico do Balloone, desenhado à mão}
+\label{fig:esquematico}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  caixa/.style={draw, rounded corners=2pt, align=center, minimum height=1cm, inner sep=3pt, text width=2.1cm},
+  seta/.style={-{Stealth[length=2mm]}, thick}
+]
+  \node[caixa] (pilha) {Pilhas};
+  \node[caixa, right=0.6cm of pilha] (chave) {Chave\\ liga-desliga};
+  \node[caixa, right=0.6cm of chave] (reg) {Regulador\\ AMS1117 5\,V};
+  \node[caixa, right=0.6cm of reg] (cap) {Capacitores\\ 10\,$\mu$F e 100\,nF};
+  \node[caixa, right=0.6cm of cap] (esp) {ESP32\\ com câmera};
+  \node[caixa, below=1.5cm of chave, xshift=-0.5cm] (ledp) {LED de energia\\ (330\,$\Omega$)};
+  \node[caixa, below=1.5cm of cap, text width=2.4cm] (ph) {Ponte H\\ MX1616};
+  \node[caixa, below=1.5cm of esp, xshift=0.6cm] (ledc) {LED de conexão\\ (330\,$\Omega$)};
+  \node[caixa, below=1.3cm of ph, xshift=-1.5cm] (me) {Motor\\ esquerdo};
+  \node[caixa, below=1.3cm of ph, xshift=1.5cm] (md) {Motor\\ direito};
+
+  \draw[seta] (pilha) -- (chave);
+  \draw[seta] (chave) -- (reg);
+  \draw[seta] (reg) -- (cap);
+  \draw[seta] (cap) -- node[above, font=\footnotesize]{5\,V} (esp);
+  \draw[seta] (chave.south -| ledp.north) -- (ledp.north);
+  \draw[seta] (chave.330) |- node[pos=0.75, above, font=\footnotesize]{alimentação dos motores} (ph.west);
+  \draw[seta] (esp.210) |- node[pos=0.25, left, align=right, font=\footnotesize]{GPIO 12, 13,\\ 32 e 33} (ph.east);
+  \draw[seta] (esp.south -| ledc.north) -- node[right, font=\footnotesize]{GPIO 15} (ledc.north);
+  \draw[seta] (ph.south -| me.north) -- node[left, font=\footnotesize]{saídas 1 e 2} (me.north);
+  \draw[seta] (ph.south -| md.north) -- node[right, font=\footnotesize]{saídas 3 e 4} (md.north);
+\end{tikzpicture}
+\caption{Esquemático da Figura~\ref{fig:esquematico} redesenhado em formato digital (todos os terras são comuns)}
+\label{fig:ligacoes}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+A alimentação vem de um conjunto de pilhas, ligado por uma chave liga-desliga. Depois da chave, a tensão segue por três caminhos: alimenta diretamente a ponte H, que aciona os motores; passa por um regulador AMS1117 de 5~V, com capacitores de 10~$\mu$F e 100~nF em paralelo na saída para estabilizar a tensão, e alimenta a ESP32; e acende um LED indicador de energia, com resistor de 330~$\Omega$. As entradas 1 a 4 da ponte H recebem os sinais dos GPIO 12, 13, 32 e 33 da ESP32; as saídas 1 e 2 acionam o motor esquerdo e as saídas 3 e 4, o motor direito. O LED de conexão fica no GPIO 15, também com resistor de 330~$\Omega$. A Tabela~\ref{tab:componentes} lista os componentes e a Tabela~\ref{tab:pinos}, os pinos usados no firmware final.
+
+\begin{table}[H]
+\caption{Componentes eletrônicos do Balloone}
+\label{tab:componentes}
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Componente} & \textbf{Quantidade} & \textbf{Função} \\
+\midrule
+ESP32 com câmera OV2640 & 1 & Controle, Wi-Fi e vídeo \\
+Mini ponte H dupla MX1616 & 1 & Acionamento dos motores \\
+Motorredutor TT & 2 & Tração \\
+Regulador AMS1117 5~V & 1 & Alimentação da ESP32 \\
+Capacitor 10~$\mu$F & 1 & Estabilização da tensão \\
+Capacitor 100~nF & 1 & Filtragem de ruído \\
+Chave liga-desliga & 1 & Liga o robô \\
+LED com resistor de 330~$\Omega$ & 2 & Indicação de energia e de conexão \\
+Conjunto de pilhas & 1 & Fonte de energia \\
+\bottomrule
+\end{tabular}
+\end{table}
+\fonte{Elaborada pelos autores.}
+
+\begin{table}[H]
+\caption{Pinos da ESP32 usados no firmware}
+\label{tab:pinos}
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Função} & \textbf{Pino (GPIO)} & \textbf{Ligação} \\
+\midrule
+Motor esquerdo, entrada A & 12 & Ponte H MX1616 \\
+Motor esquerdo, entrada B & 13 & Ponte H MX1616 \\
+Motor direito, entrada A & 32 & Ponte H MX1616 \\
+Motor direito, entrada B & 33 & Ponte H MX1616 \\
+LED de conexão & 15 & LED externo \\
+Câmera OV2640 & 4, 5, 18, 19, 21--23, 25--27, 34--36, 39 & Barramento da câmera \\
+\bottomrule
+\end{tabular}
+\end{table}
+\fonte{Elaborada pelos autores a partir do código do firmware.}
+
+Os pinos dos motores foram escolhidos entre os que a câmera deixa livres. Os GPIO 12 e 15 também são pinos de configuração da inicialização da ESP32. Por isso, o firmware coloca todas as saídas em nível baixo logo ao ligar.
+
+
+% ======================= 7 SOFTWARE =======================
+\section[CÓDIGO E ORGANIZAÇÃO DO SOFTWARE]{Código e organização do software}
+
+O firmware foi escrito em C++ com o núcleo Arduino para ESP32 (ESPRESSIF, 2026a), no ambiente PlatformIO (PLATFORMIO, 2026), e fica no ramo \texttt{firmware} do repositório do grupo. A Tabela~\ref{tab:arquivos} descreve os arquivos e os autores de cada um.
+
+\begin{table}[H]
+\caption{Arquivos do firmware}
+\label{tab:arquivos}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.5cm}}
+\toprule
+\textbf{Arquivo} & \textbf{Conteúdo} & \textbf{Autoria} \\
+\midrule
+\texttt{src/main.cpp} & Cria a rede Wi-Fi, inicia os servidores e executa o laço principal com a lógica de segurança & André \\
+\texttt{include/Motor.h} & Classe de um motor: horário, anti-horário, freio e parada & Lucas, revisado por André \\
+\texttt{include/Balloone.h} & Classe do robô, com dois motores e o LED: frente, ré, girar, frear & Lucas, revisado por André \\
+\texttt{include/Led.h} & LED de conexão: aceso ou piscando a cada 1,5~s & André \\
+\texttt{include/Camera.h} & Configuração da câmera e cabeçalho do MJPEG & André \\
+\texttt{include/Rede\_Camera.h} & Servidor de vídeo na porta 81, em tarefa do FreeRTOS & André \\
+\texttt{include/Rede\_Control.h} & Servidor de controle na porta 80 e rotas dos comandos & André \\
+\texttt{include/Interface.h} & Página HTML, CSS e JavaScript da interface & Igor \\
+\texttt{platformio.ini} & Placa, velocidade do monitor serial e habilitação da PSRAM & André e Igor \\
+\texttt{teste\_camera.ino} & Programa de teste da câmera: verifica a PSRAM, tenta as pinagens WROVER e AI-Thinker, detecta reinício por falta de energia e transmite o vídeo para conferência & Igor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\fonte{Elaborada pelos autores a partir do histórico do repositório.}
+
+\subsection{Laço principal e segurança}
+
+O laço principal (Código~\ref{lst:main}) verifica a cada volta se há algum dispositivo conectado à rede do robô. Sem conexão, os dois motores são freados e o LED pisca; com conexão, o LED fica aceso e o servidor de controle atende os comandos. Assim, se o celular ou o notebook do operador se desconectar, o robô para sozinho.
+
+\begin{lstlisting}[language=C++, caption={Laço principal do firmware (\texttt{main.cpp})}, label={lst:main}]
+Balloone balloone(12, 13, 32, 33, 15);  // motores e LED
+
+void loop() {
+  if (not WiFi.softAPgetStationNum()) {  // ninguém conectado
+    balloone.brake();
+    balloone.led_blink();
+  } else {
+    balloone.led_on();
+    control_server.handleClient();
+  }
+}
+\end{lstlisting}
+
+\subsection{Motores}
+
+Cada motor é controlado por duas entradas da ponte H. A classe \texttt{Motor} traduz as quatro combinações possíveis em ações: uma entrada alta gira o motor em um sentido, a outra no sentido oposto, as duas altas freiam e as duas baixas deixam o motor livre. A classe \texttt{Balloone} combina os dois motores: para andar para a frente, eles giram em sentidos opostos, porque estão montados espelhados no chassi; para virar, giram no mesmo sentido e o robô gira em torno do próprio eixo (Código~\ref{lst:balloone}).
+
+\begin{lstlisting}[language=C++, caption={Movimentos do robô na classe \texttt{Balloone} (trecho)}, label={lst:balloone}]
+void forward() {
+  left_motor.counter_clockwise();
+  right_motor.clockwise();
+}
+void rotate_clockwise() {
+  left_motor.counter_clockwise();
+  right_motor.counter_clockwise();
+}
+\end{lstlisting}
+
+\subsection{Câmera e transmissão de vídeo}
+
+A câmera OV2640 é configurada em JPEG, resolução QVGA, qualidade 12 e dois buffers de quadro na PSRAM, com o modo \texttt{CAMERA\_GRAB\_LATEST}, usando o driver \texttt{esp32-camera} (ESPRESSIF, 2026b). A transmissão usa o formato MJPEG: a resposta HTTP é do tipo \texttt{multipart/x-mixed-replace} e cada quadro segue como uma parte separada, com seu tamanho no cabeçalho. O navegador exibe esse fluxo diretamente em uma tag de imagem, sem nenhum código adicional. O servidor responde com o cabeçalho \texttt{Access-Control-Allow-Origin}, o que permite exibir o vídeo em uma página servida por outra porta.
+
+% ======================= 8 INTERFACE =======================
+\section[DESCRIÇÃO DA INTERFACE]{Descrição da interface}
+
+A interface é uma página HTML única, guardada como texto no próprio firmware (\texttt{Interface.h}) e entregue pela ESP32 quando o operador abre o endereço do robô no navegador. Ela não precisa de instalação, de internet nem de bibliotecas externas, e funciona no celular e no notebook. A tela tem o nome do robô, um indicador de conexão, o vídeo da câmera e quatro botões de direção. O operador pode usar os botões, pelo toque ou pelo mouse, ou o teclado, pelas setas ou pelas teclas W, A, S e D.
+
+O comportamento da página foi pensado para que o robô responda rápido e não fique andando sem controle:
+
+\begin{itemize}[leftmargin=2cm, itemsep=2pt]
+  \item enquanto um botão ou tecla está pressionado, a página repete o comando a cada 150~ms;
+  \item se a ESP32 ainda não respondeu ao comando anterior, o novo envio é pulado em vez de ficar na fila, o que evita uma sequência de comandos atrasados chegando de uma vez;
+  \item cada pedido é cancelado após 800~ms sem resposta;
+  \item o indicador mostra o tempo de resposta do último comando, em milissegundos, ou ``sem conexão'' quando o pedido falha;
+  \item se o operador trocar de aplicativo ou de aba, os comandos param;
+  \item se o vídeo cair, a página tenta reconectar a cada 2~s.
+\end{itemize}
+
+A Figura~\ref{fig:interface} mostra a tela da interface em um celular na horizontal: o vídeo ocupa a área da esquerda, os botões de direção ficam à direita e o indicador de conexão, no canto superior direito. Na captura, a câmera ainda não está conectada, e a área do vídeo exibe o aviso ``sem vídeo''.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{interface.jpg}
+\caption{Interface do operador em um celular na horizontal}
+\label{fig:interface}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+% ======================= 9 PROTOCOLOS =======================
+\section[PROTOCOLOS DE COMUNICAÇÃO]{Protocolos de comunicação}
+
+Toda a comunicação passa pela rede Wi-Fi criada pela ESP32, em que a placa tem o endereço padrão 192.168.4.1. A Tabela~\ref{tab:protocolo} lista os canais usados.
+
+\begin{table}[H]
+\caption{Canais de comunicação entre a interface e o robô}
+\label{tab:protocolo}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Endereço} & \textbf{Método} & \textbf{Função} \\
+\midrule
+\texttt{:80/} & HTTP GET & Entrega a página da interface \\
+\texttt{:80/F} & HTTP GET & Anda para a frente \\
+\texttt{:80/B} & HTTP GET & Anda para trás \\
+\texttt{:80/L} & HTTP GET & Gira para a esquerda \\
+\texttt{:80/R} & HTTP GET & Gira para a direita \\
+\texttt{:80/restart} & HTTP GET & Reinicia a placa \\
+\texttt{:81/stream} & HTTP GET (MJPEG) & Transmite o vídeo da câmera \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\fonte{Elaborada pelos autores a partir do código do firmware.}
+
+O controle usa HTTP em vez de um canal persistente, como o WebSocket, porque cada comando é independente e a página já repete o comando enquanto o botão está pressionado. A perda de um pedido isolado, portanto, não deixa o robô sem comando. A proposta inicial previa um protocolo em WebSocket com mensagens JSON, envio de ping e relatório de status, documentado no repositório, mas ela foi deixada de lado junto com a primeira versão da interface (Seção~4).
+
+% ======================= 10 TESTES =======================
+\section[TESTES REALIZADOS]{Testes realizados}
+
+\subsection{Diagnóstico da câmera}
+
+Nos primeiros testes com o firmware do grupo, a câmera não entregava nenhuma imagem. Para isolar o problema, foi preparado um programa de teste à parte, que liga a câmera sozinha, tenta as pinagens da placa WROVER e da ESP32-CAM AI-Thinker, informa pelo monitor serial se a PSRAM foi encontrada e se a placa reiniciou por falta de energia, e abre uma página com o vídeo ao vivo. O exemplo de servidor de câmera da Espressif também foi usado para conferir o sensor e seus ajustes (Figura~\ref{fig:ov2640}).
+
+O diagnóstico mostrou que a pinagem e o sensor estavam corretos e que a causa era a memória: a placa \texttt{esp-wrover-kit} do PlatformIO não habilita a PSRAM por padrão, e sem ela não há espaço para os buffers de quadro da câmera. A correção foi a opção \texttt{-DBOARD\_HAS\_PSRAM} no \texttt{platformio.ini}. Depois dela, a câmera passou a transmitir normalmente (Figura~\ref{fig:primeira-imagem}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth]{camera-ov2640-ajustes.png}
+\caption{Ajustes do sensor OV2640 no exemplo da Espressif}
+\label{fig:ov2640}
+\fonte{Elaborada pelos autores.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}
+\centering
+\includegraphics[width=\textwidth]{camera-primeira-imagem.png}
+\caption{Imagem transmitida pela câmera do robô após a correção}
+\label{fig:primeira-imagem}
+\fonte{Elaborada pelos autores.}
+\end{minipage}
+\end{figure}
+
+\subsection{Taxa de quadros e travamentos por resolução}
+
+Para escolher a resolução, foi usada uma ferramenta de medição feita pelo grupo, que abre o vídeo da câmera no navegador e registra, durante 30~s, a taxa de quadros (FPS), o tamanho médio de cada quadro, o maior intervalo entre dois quadros e o número de travamentos, definidos como intervalos maiores que 500~ms. Cada resolução foi medida uma vez, com qualidade JPEG 12, a 1~m de distância e com a placa conectada a um roteador. A Figura~\ref{fig:fps} mostra a tela da ferramenta e a Tabela~\ref{tab:fps} resume os resultados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{teste-fps-resolucao.png}
+\caption{Ferramenta de medição com os resultados por resolução}
+\label{fig:fps}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+\begin{table}[H]
+\caption{Desempenho do vídeo por resolução (30~s por medição, JPEG 12, 1~m)}
+\label{tab:fps}
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Resolução} & \textbf{FPS} & \textbf{FPS mín.} & \textbf{KB/quadro} & \textbf{Maior interv. (ms)} & \textbf{Travam.} \\
+\midrule
+QQVGA (160$\times$120) & 22,7 & 0  & 5,0  & 3035 & 3 \\
+QVGA (320$\times$240)  & 19,0 & 4  & 10,3 & 1053 & 1 \\
+CIF (400$\times$296)   & 28,6 & 0  & 5,0  & 1374 & 2 \\
+HVGA (480$\times$320)  & 27,4 & 1  & 4,9  & 1212 & 2 \\
+VGA (640$\times$480)   & 23,8 & 0  & 5,0  & 3043 & 2 \\
+SVGA (800$\times$600)  & 29,2 & 16 & 5,0  & 550  & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\fonte{Elaborada pelos autores.}
+
+Na Tabela~\ref{tab:fps}, ``FPS mín.'' é a menor taxa registrada em um segundo e ``travamentos'' conta os intervalos acima de 500~ms. Todas as resoluções tiveram ao menos um travamento em 30~s, sem relação direta com o tamanho da imagem, o que indicou que os travamentos vinham principalmente da rede e do firmware. Esse resultado orientou as correções descritas a seguir. No firmware final foi adotada a QVGA, que gera menos tráfego no Wi-Fi compartilhado com as outras equipes durante a competição.
+
+\subsection{Correção de travamentos e de atrasos nos comandos}
+
+Os testes de controle mostraram que, quando a ESP32 demorava a responder, a página continuava enviando pedidos, que se enfileiravam e chegavam todos depois, com o robô reagindo atrasado. A interface passou a pular o envio enquanto o pedido anterior não termina e a cancelar pedidos sem resposta após 800~ms. No firmware, o vídeo foi movido para uma tarefa separada, para que a transmissão não atrasasse os comandos.
+
+\subsection{Teste de integração antes da competição}
+
+O teste de integração com o robô completo foi feito em 11 de dezembro de 2026, véspera da competição, com a participação de André, Heitor, Italo e Lucas. A placa do circuito já estava montada, e o dia foi dedicado a ligar todas as partes e colocar o robô para funcionar. A Tabela~\ref{tab:teste-final} resume os problemas encontrados e como cada um foi tratado.
+
+\begin{table}[H]
+\caption{Problemas encontrados no teste de integração}
+\label{tab:teste-final}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Problema} & \textbf{Causa} & \textbf{Tratamento} \\
+\midrule
+Falhas intermitentes no circuito & Mau contato na conexão da ESP32 e em pontos de solda da placa & Revisão das soldas e das conexões da placa, ponto a ponto \\
+ESP32 desligando durante a operação & Baterias sem capacidade de fornecer a corrente exigida pelo robô & Substituição das baterias por um conjunto capaz de sustentar a carga, após testes que isolaram a alimentação como causa \\
+Comandos de direção invertidos & Correspondência entre os botões e os sentidos dos motores & Ajuste dos comandos na página da interface \\
+Encaixe de componentes no chassi & Pequenas diferenças entre o modelo e as peças montadas & Adaptações na montagem mecânica \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\fonte{Elaborada pelos autores.}
+
+O problema que mais exigiu tempo foi o desligamento da ESP32: a placa reiniciava durante a operação e, como o sintoma era parecido com o de um mau contato, foram cerca de três horas de testes até isolar a alimentação como causa. Ao fim do dia, o robô estava montado por completo, com o circuito, a câmera, a interface e os motores integrados para a competição.
+
+% ======================= 11 DIFICULDADES =======================
+\section[DIFICULDADES ENCONTRADAS]{Dificuldades encontradas}
+
+\begin{itemize}[leftmargin=2cm, itemsep=4pt]
+  \item \textbf{Desistência de integrantes.} Vários dos dez integrantes deixaram o processo durante o desenvolvimento, sem contribuir com o projeto. As tarefas planejadas para dez pessoas ficaram com um grupo bem menor, e cada integrante passou a cobrir mais de uma área.
+  \item \textbf{Falha na impressão 3D.} A impressora do local onde as peças estavam sendo fabricadas quebrou já perto do prazo, e o grupo precisou encontrar outra impressora às pressas para imprimir o chassi.
+  \item \textbf{Câmera sem imagem.} A câmera não transmitia nada no firmware do grupo. A causa, a PSRAM desabilitada na configuração da placa no PlatformIO, só foi encontrada com um programa de diagnóstico separado.
+  \item \textbf{Simplificação da interface.} A primeira versão da interface dependia de um protocolo que ainda não existia no firmware. Para integrar as duas partes a tempo, ela foi substituída por uma página simples, mais leve e fácil de manter.
+  \item \textbf{Travamentos e atrasos.} O vídeo travava por até 3~s e os comandos chegavam atrasados quando se acumulavam, o que exigiu as correções descritas na Seção~10.
+  \item \textbf{Diagnóstico da eletrônica.} No teste de integração, falhas de mau contato, de solda e de alimentação produziam sintomas parecidos, como a ESP32 reiniciando, o que tornou difícil localizar a origem de cada uma. Foram cerca de cinco horas de testes até isolar e resolver todas, inclusive com consulta à monitoria.
+  \item \textbf{Prazo.} Com a equipe reduzida, a versão final do firmware foi consolidada na última semana antes da competição, e os testes com o robô completo se concentraram nesse período.
+\end{itemize}
+
+% ======================= 12 LIMITACOES =======================
+\section[LIMITAÇÕES DO PROJETO]{Limitações do projeto}
+
+Com o prazo e a equipe disponíveis, o grupo definiu o escopo do projeto em torno do que era essencial para a competição: o robô andar de forma confiável, transmitir o vídeo e ser controlado sem instalação. As escolhas abaixo delimitam esse escopo, e cada uma tem uma evolução prevista na Seção~14.
+
+\begin{itemize}[leftmargin=2cm, itemsep=4pt]
+  \item \textbf{Acionamento dos motores.} Para priorizar a confiabilidade, os motores foram acionados em modo liga-desliga, sempre na velocidade máxima. Essa solução é simples de testar e dá ao robô a maior velocidade possível na arena. O controle de velocidade por PWM, útil para aproximações mais finas do balão, fica como evolução.
+  \item \textbf{Parada de segurança.} A parada automática foi associada à conexão: o robô freia sempre que nenhum dispositivo está conectado à sua rede, o que cobre o caso mais provável em campo, a perda do sinal. Uma parada adicional por tempo sem comandos fica como evolução.
+  \item \textbf{Servidor de controle.} O controle usa o servidor HTTP padrão do núcleo Arduino para ESP32, que atende um pedido por vez. Como a competição admite um único operador por robô, essa solução atende ao uso previsto.
+  \item \textbf{Monitoramento da bateria.} O escopo não incluiu a leitura da tensão da bateria, para concentrar o esforço no controle e no vídeo. A exibição da carga na interface fica como evolução.
+\end{itemize}
+
+% ======================= 13 RESULTADOS =======================
+\section[RESULTADOS OBTIDOS]{Resultados obtidos}
+
+Até a entrega deste relatório, o grupo obteve:
+
+\begin{itemize}[leftmargin=2cm, itemsep=2pt]
+  \item o chassi modelado no Autodesk Fusion e impresso em 3D, dentro das dimensões do edital, com o suporte do balão na altura exigida de 10~cm;
+  \item o circuito de alimentação e acionamento, com regulador de 5~V para a ESP32, ponte H MX1616 e LEDs de energia e de conexão;
+  \item o firmware completo, com controle dos motores, rede própria, freio automático na perda de conexão e LED de estado;
+  \item a câmera transmitindo vídeo para o navegador, após a correção da PSRAM;
+  \item a interface embarcada, que funciona sem instalação no celular e no notebook;
+  \item as medições de taxa de quadros e travamentos por resolução;
+  \item o teste de integração de 11 de dezembro, ao fim do qual o robô ficou montado por completo, com todas as partes integradas para a competição.
+\end{itemize}
+
+% ======================= 14 MELHORIAS =======================
+\section[POSSÍVEIS MELHORIAS FUTURAS]{Possíveis melhorias futuras}
+
+\begin{itemize}[leftmargin=2cm, itemsep=4pt]
+  \item Controlar a velocidade dos motores por PWM, em um canal LEDC diferente do usado pelo relógio da câmera, com um modo lento para mirar.
+  \item Adicionar uma parada por tempo: se nenhum comando chegar em cerca de 400~ms, os motores param, mesmo com o dispositivo ainda conectado.
+  \item Trocar os pedidos HTTP por WebSocket, com uma conexão aberta, comandos mais frequentes e medição contínua do tempo de resposta.
+  \item Dimensionar a fonte de energia pela corrente de pico do robô, com os dois motores, o Wi-Fi e a câmera ligados ao mesmo tempo.
+  \item Medir a tensão da bateria e exibi-la na interface, o que também ajuda a identificar quedas de alimentação durante a operação.
+  \item Ampliar os testes de vídeo para a rede do próprio robô, ao ar livre e com outras redes próximas, e escolher o canal Wi-Fi menos ocupado.
+  \item Retomar recursos da primeira interface que se mostraram úteis, como a mira sobreposta ao vídeo e o uso de controle de videogame.
+\end{itemize}
+
+% ======================= 15 CONSIDERACOES FINAIS =======================
+\section[CONSIDERAÇÕES FINAIS]{Considerações finais}
+
+O Grupo 4 desenvolveu um Balloone teleoperado por Wi-Fi, com vídeo em primeira pessoa, firmware próprio e uma interface que roda em qualquer navegador sem instalação. O projeto foi concluído com bem menos integrantes do que o previsto, o que levou o grupo a priorizar soluções simples e confiáveis: uma página única no lugar de uma aplicação completa, comandos por HTTP no lugar de WebSocket e acionamento liga-desliga no lugar de controle de velocidade. No teste de integração da véspera, os problemas de conexão, de solda e de alimentação foram resolvidos, e o robô ficou completo para a competição. As principais lições foram isolar os problemas com testes separados, como no caso da câmera e da alimentação, e medir antes de escolher parâmetros, como a resolução. As melhorias listadas na Seção~14, em especial a parada por tempo e o controle de velocidade, são o próximo passo natural do projeto.
+
+\newpage
+% ======================= REFERENCIAS =======================
+\phantomsection
+\addcontentsline{toc}{section}{REFERÊNCIAS}
+\vspace{1.5\baselineskip}
+\begin{center}\textbf{REFERÊNCIAS}\end{center}
+\vspace{0.5cm}
+
+\begin{singlespace}\raggedright
+\noindent ESPRESSIF SYSTEMS. \textbf{Arduino core for the ESP32}. [\textit{S.~l.}]: Espressif Systems, 2026a. Disponível em: https://github.com/espressif/arduino-esp32. Acesso em: 10 dez. 2026.
+
+\vspace{0.4cm}
+\noindent ESPRESSIF SYSTEMS. \textbf{esp32-camera}: driver para sensores de imagem no ESP32. [\textit{S.~l.}]: Espressif Systems, 2026b. Disponível em: https://github.com/espressif/esp32-camera. Acesso em: 10 dez. 2026.
+
+\vspace{0.4cm}
+\noindent PLATFORMIO. \textbf{PlatformIO}: professional collaborative platform for embedded development. [\textit{S.~l.}]: PlatformIO Labs, 2026. Disponível em: https://platformio.org. Acesso em: 10 dez. 2026.
+
+\vspace{0.4cm}
+\noindent TITANS. Equipe de Robótica Titans. \textbf{Edital processo trainee para admissão na Equipe de Robótica Titans referente ao PS 2026/2}. Gama: Universidade de Brasília, Faculdade de Ciências e Tecnologias em Engenharia, 2026.
+\end{singlespace}
+
+\end{document}

@@ -1,44 +1,59 @@
 # Balloone — Grupo 4 · Processo Trainee Titans 2026/2
 
-Robô teleoperado com ESP32-CAM que estoura balões na Praça Solar da UnB FCTE.
+Robô teleoperado por Wi-Fi, com câmera em primeira pessoa, que estoura balões na Praça Solar da UnB Gama (FCTE). Projeto do Grupo 4 no Processo Trainee 2026/2 da Equipe de Robótica Titans.
 
-**Competição:** 05/12/2026, 10h · **Relatório:** 04/12/2026 · **PC1:** 26/10 · **PC2:** 23/11
+**Relatório final:** 11/12/2026 · **Competição:** 12/12/2026
+
+📄 [Relatório final (PDF)](docs/relatorio/Relatorio_Balloone_Grupo4.pdf)
+
+## Como funciona
+
+- Uma **ESP32-WROVER com câmera OV2640** cria a própria rede Wi-Fi, sem roteador nem internet.
+- O operador conecta o celular ou o notebook nessa rede e abre **http://192.168.4.1**. A interface vem da própria placa, sem instalar nada.
+- A página mostra o vídeo da câmera (MJPEG na porta 81) e envia os comandos de direção (HTTP na porta 80) enquanto o botão ou a tecla estão pressionados.
+- Dois motores DC são acionados por uma ponte H **MX1616**. Se ninguém estiver conectado à rede, o robô freia e o LED pisca.
+
+| Comando | Rota | Tecla |
+|---|---|---|
+| Frente | `/F` | ↑ ou W |
+| Ré | `/B` | ↓ ou S |
+| Girar à esquerda | `/L` | ← ou A |
+| Girar à direita | `/R` | → ou D |
+| Reiniciar a placa | `/restart` | — |
 
 ## Onde cada coisa mora
 
-| Pasta | Conteúdo | Subequipe |
-|---|---|---|
-| `firmware/` | Código da ESP32-CAM (PlatformIO) | Firmware |
-| `interface/` | Painel do operador (HTML/CSS/JS) | Interface |
-| `visao/` | Scripts de visão computacional (opcional) | Interface |
-| `eletronica/` | Projeto do Altium e PDFs dos esquemáticos | Eletrônica |
-| `cad/` | Peças editáveis e STLs para imprimir | Mecânica |
-| `testes/` | Scripts e dados de medição | Documentação |
-| `docs/decisoes/` | Um arquivo por decisão (`D-001.md`, `D-002.md`...) | Quem propôs |
-| `docs/imagens/` | Imagens usadas na documentação | Todos |
+| Pasta | Conteúdo |
+|---|---|
+| [`firmware/`](firmware) | Código da ESP32 (PlatformIO): motores, LED, câmera, servidores e a interface embarcada (`include/Interface.h`) |
+| [`testes/teste_camera/`](testes/teste_camera) | Programa de diagnóstico da câmera (PSRAM, pinagem, brownout e vídeo) |
+| [`testes/medidor-latencia.html`](testes/medidor-latencia.html) | Página que mede FPS e travamentos do vídeo |
+| [`cad/`](cad) | Imagens do modelo do chassi no Autodesk Fusion |
+| [`eletronica/`](eletronica) | Esquemático elétrico |
+| [`docs/relatorio/`](docs/relatorio) | Relatório final em PDF e o código LaTeX (ABNT) |
 
-Fora do repositório:
-
-- **Drive** (fotos, vídeos, atas, compras): [link]
-- **Relatório** (ABNT, Overleaf): [link]
-- **Conversa do dia a dia:** Discord do grupo
-
-## Como contribuir
-
-1. Crie uma branch: `area/o-que-faz` (ex.: `firmware/failsafe`, `cad/suporte-balao`).
-2. Commits curtos, no imperativo: "adiciona failsafe de 500 ms".
-3. Abra um Pull Request e peça revisão de alguém de outra área.
-4. A `main` sempre compila e roda no robô.
-
-## Como rodar o firmware
+## Como gravar o firmware
 
 1. Instale o VS Code e a extensão **PlatformIO IDE**.
 2. Abra a pasta `firmware/` no VS Code (File → Open Folder).
 3. Conecte a placa por USB e clique em **Upload** (seta → na barra inferior).
-4. Abra o **Serial Monitor** (ícone de tomada) a 115200 baud.
+4. Abra o **Serial Monitor** a 115200 baud.
+
+A placa usada é a `esp-wrover-kit`. A flag `-DBOARD_HAS_PSRAM` do `platformio.ini` é obrigatória: sem ela a câmera não entrega imagem.
+
+## Como usar
+
+1. Ligue o robô na chave. O LED de energia acende.
+2. No celular ou no notebook, conecte na rede **Balloone - Grupo 4**.
+3. Abra **http://192.168.4.1** no navegador.
+4. Use os botões da tela ou as setas / WASD do teclado.
 
 ## Grupo
 
-Melissa de Sousa Santos · Rafael Rodrigues Alencar · André Luís Livio Alvaro dos Santos ·
-Pedro Henrique Galdino de Andrade Wollmann · Karen de Oliveira Ribeiro · Heitor Mendes Fernandes ·
-Igor Alves Rodrigues · Italo Araújo Silva · Pedro Falcão Moura · Lucas Emanuel de Sousa Araújo
+| Integrante | Área |
+|---|---|
+| André Luís Livio Alvaro dos Santos | Firmware |
+| Heitor Mendes Fernandes | Eletrônica |
+| Igor Alves Rodrigues | Interface, testes e organização |
+| Italo Araújo Silva | Mecânica (CAD) |
+| Lucas Emanuel de Sousa Araújo | Firmware e montagem |
